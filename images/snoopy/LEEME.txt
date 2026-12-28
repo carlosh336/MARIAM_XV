@@ -1,0 +1,13 @@
+IMÁGENES DE SNOOPY (opcionales) — PNG con fondo transparente
+Pon aquí los archivos con EXACTAMENTE estos nombres; aparecen solos en la invitación:
+
+portada.png    -> grande, dentro del recuadro de la portada (reemplaza la casita)
+inicio.png     -> en la pantalla de inicio, junto a la casita
+fondo-1.gif    -> de fondo en el mensaje (izquierda) y en "¿Me acompañas?"
+fondo-2.gif    -> de fondo en "El gran día" (derecha)
+fondo-3.gif    -> de fondo en "¿Dónde y cuándo?" (izquierda)
+fondo-4.gif    -> de fondo en "Quienes me acompañan" (derecha)
+pie.png        -> encima del nombre, al final de la página
+volando-1.png ... volando-4.png -> flotan por toda la pantalla
+
+Si un archivo no existe, simplemente no se muestra. Con 3 o 4 imágenes distintas ya se ve muy temático.

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mariam · Mis XV años</title>
+<meta property="og:title" content="Mariam · Mis XV años">
+<meta property="og:description" content="Quince años, mil sueños y un mundo de ilusiones por descubrir...">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked" data-theme="azul">
+
+<!-- Símbolos reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-star" viewBox="0 0 40 40"><path d="M20 2 L25 15 L38 16 L28 25 L31 38 L20 31 L9 38 L12 25 L2 16 L15 15 Z" fill="currentColor" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 40 40"><path d="M20 0 C21 12 28 19 40 20 C28 21 21 28 20 40 C19 28 12 21 0 20 C12 19 19 12 20 0 Z" fill="currentColor"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 40 40"><path d="M20 35 C6 25 3 17 6 11 C9 6 16 6 20 12 C24 6 31 6 34 11 C37 17 34 25 20 35 Z" fill="currentColor" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bone" viewBox="0 0 60 28"><path d="M14 4 C8 0 2 5 5 10 C1 13 3 20 9 19 C10 25 18 26 20 20 L40 20 C42 26 50 25 51 19 C57 20 59 13 55 10 C58 5 52 0 46 4 C44 8 40 8 40 8 L20 8 C20 8 16 8 14 4 Z" fill="currentColor" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 60 60"><path d="M38 6 C22 8 12 22 14 38 C16 52 32 58 46 52 C30 48 24 30 32 18 C34 14 36 10 38 6 Z" fill="currentColor" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-church" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 4v10M27 9h10"/><path d="M32 14 18 26v28h28V26L32 14Z"/><path d="M26 54V40a6 6 0 0 1 12 0v14"/><path d="M18 26H8v28h10M46 26h10v28H46"/></g></symbol>
+    <symbol id="i-party" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 56 22 20 44 42 8 56Z"/><path d="M26 30l8 8M17 44l7 7"/><path d="M40 12v6M52 22h-6M46 8l-3 4M54 14l-4 3"/><circle cx="50" cy="38" r="2"/><circle cx="34" cy="14" r="2"/></g></symbol>
+
+    <!-- Casita de perro (genérica) -->
+    <symbol id="doghouse" viewBox="0 0 300 250">
+      <ellipse cx="150" cy="226" rx="128" ry="9" fill="rgba(0,0,0,.12)"/>
+      <rect class="h-wall" x="52" y="112" width="196" height="112" rx="4" stroke="var(--ink)" stroke-width="5"/>
+      <path class="h-door" d="M116 224 V172 a34 34 0 0 1 68 0 V224 Z" stroke="var(--ink)" stroke-width="5"/>
+      <path class="door-glow" d="M116 224 V172 a34 34 0 0 1 68 0 V224 Z"/>
+      <polygon class="h-roof" points="28,120 150,26 272,120" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M44 108 L150 40 L256 108" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="4" stroke-linecap="round"/>
+      <rect x="120" y="70" width="60" height="28" rx="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="3.5"/>
+      <text x="150" y="91" text-anchor="middle" font-family="Gochi Hand, cursive" font-size="22" fill="var(--ink)">XV</text>
+      <use href="#i-heart" x="196" y="128" width="30" height="30" style="color:var(--accent)"/>
+      <use href="#i-bone" x="62" y="196" width="44" height="20" style="color:#fff"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ PANTALLA DE INICIO ============ -->
+<div class="splash" id="splash">
+  <svg class="sp-moon" viewBox="0 0 60 60" style="color:var(--accent2)"><use href="#i-moon"/></svg>
+  <p class="s-eyebrow">Mis XV años</p>
+  <h1 class="s-name">Mariam</h1>
+  <button class="house" id="house" aria-label="Abrir la invitación">
+    <svg viewBox="0 0 300 250"><use href="#doghouse"/></svg>
+  </button>
+  <p class="s-hint">Toca la casita para abrir</p>
+</div>
+
+<!-- Decoración flotante -->
+<div class="floaties" id="floaties" aria-hidden="true"></div>
+
+<!-- Música -->
+<audio id="bgAudio" src="audio/cancion.mp3" loop preload="auto"></audio>
+<button class="music-fab paused" id="musicFab" aria-label="Música">
+  <span class="bars"><i></i><i></i><i></i><i></i></span>
+</button>
+
+<!-- ============ PORTADA ============ -->
+<header class="hero" id="inicio">
+  <p class="eyebrow">Mis XV años</p>
+  <h2 class="hero-name" id="heroName" aria-label="Mariam">Mariam</h2>
+  <svg class="wave" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q12.5 0 25 6 T50 6 T75 6 T100 6 T125 6 T150 6 T175 6 T200 6" fill="none" stroke="var(--main-d)" stroke-width="3" stroke-linecap="round"/></svg>
+
+  <div class="scene panel reveal">
+    <!-- Si agregas images/foto-portada.jpg, cubre la ilustración -->
+    <img class="scene-photo" src="images/foto-portada.jpg" alt="Mariam" onerror="this.remove()">
+    <div class="scene-art" aria-hidden="true">
+      <svg class="sc-moon" viewBox="0 0 60 60" style="color:var(--accent2)"><use href="#i-moon"/></svg>
+      <svg class="sc-star s1" viewBox="0 0 40 40" style="color:var(--accent2)"><use href="#i-star"/></svg>
+      <svg class="sc-star s2" viewBox="0 0 40 40" style="color:var(--accent)"><use href="#i-star"/></svg>
+      <svg class="sc-star s3" viewBox="0 0 40 40" style="color:#fff"><use href="#i-star"/></svg>
+      <svg class="sc-house" viewBox="0 0 300 250"><use href="#doghouse"/></svg>
+      <div class="hill"></div>
+    </div>
+    <div class="bubble b-hero">¡Cumplo 15!</div>
+  </div>
+
+  <p class="hero-date" id="heroDate">Muy pronto</p>
+  <div class="scroll-cue" aria-hidden="true"><span></span></div>
+</header>
+
+<!-- ============ MENSAJE ============ -->
+<section class="story">
+  <div class="thought reveal pop">
+    <p class="big">Quince años, mil sueños y un mundo de ilusiones por descubrir...</p>
+  </div>
+  <div class="bubble speak reveal pop left">
+    <p>Hoy mi corazón se llena de alegría al celebrar una de las etapas más bonitas de mi vida.</p>
+  </div>
+  <div class="bubble speak reveal pop right">
+    <p>Quiero que seas parte de este día mágico, donde los sueños, las sonrisas y el amor se convertirán en recuerdos que guardaré para siempre.</p>
+  </div>
+  <div class="invite reveal pop">
+    <svg class="inv-star" viewBox="0 0 40 40" style="color:var(--accent2)"><use href="#i-star"/></svg>
+    <p>Con mucha ilusión, te invito a celebrar conmigo este día tan especial.</p>
+    <span class="sign">Mariam</span>
+  </div>
+</section>
+
+<!-- ============ FECHA + CUENTA REGRESIVA ============ -->
+<section class="when" id="fecha">
+  <h2 class="title reveal">El gran día</h2>
+  <div class="date-panel panel reveal pop" id="datePanel">
+    <span class="dow" id="dow">Fecha</span>
+    <span class="day tbd" id="day">por confirmar</span>
+    <span class="mon" id="mon"></span>
+  </div>
+  <div class="countdown reveal" id="countdown" hidden>
+    <div class="cd panel"><b id="cd-d">00</b><span>Días</span></div>
+    <div class="cd panel"><b id="cd-h">00</b><span>Horas</span></div>
+    <div class="cd panel"><b id="cd-m">00</b><span>Min</span></div>
+    <div class="cd panel"><b id="cd-s">00</b><span>Seg</span></div>
+  </div>
+</section>
+
+<!-- ============ ITINERARIO ============ -->
+<section class="plan" id="lugar">
+  <h2 class="title reveal">¿Dónde y cuándo?</h2>
+  <div class="plan-grid">
+    <article class="plan-card panel reveal pop">
+      <svg class="p-icon" viewBox="0 0 64 64"><use href="#i-church"/></svg>
+      <h3>Misa</h3>
+      <p class="p-time" id="massTime" hidden></p>
+      <p class="p-place">Iglesia de San Juditas</p>
+      <p class="p-sub">Carboneras, Mineral de la Reforma</p>
+      <a class="btn" id="mapMass" href="#" target="_blank" rel="noopener">Ver ubicación</a>
+    </article>
+    <article class="plan-card panel reveal pop">
+      <svg class="p-icon" viewBox="0 0 64 64"><use href="#i-party"/></svg>
+      <h3>Recepción</h3>
+      <p class="p-time" id="partyTime">3:00 PM</p>
+      <p class="p-place">Salón Los Cedros</p>
+      <p class="p-sub">Pachuquilla</p>
+      <a class="btn" id="mapParty" href="#" target="_blank" rel="noopener">Ver ubicación</a>
+    </article>
+  </div>
+</section>
+
+<!-- ============ FAMILIA ============ -->
+<section class="family">
+  <h2 class="title reveal">Quienes me acompañan</h2>
+  <div class="family-grid">
+    <div class="fam panel reveal pop">
+      <svg class="f-ico" viewBox="0 0 40 40" style="color:var(--accent)"><use href="#i-heart"/></svg>
+      <h3>Mi mamá</h3>
+      <p>Mayra Baños Cerón</p>
+    </div>
+    <div class="fam panel reveal pop">
+      <svg class="f-ico" viewBox="0 0 60 28" style="color:#fff"><use href="#i-bone"/></svg>
+      <h3>Mis padrinos</h3>
+      <p>Jorge Nieto Islas</p>
+      <p>Azminda Santander Baños</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERÍA (se muestra solo si agregas fotos en js/script.js) ============ -->
+<section class="gallery" id="galeria" hidden>
+  <h2 class="title reveal">Mis momentos</h2>
+  <div class="g-grid" id="gGrid"></div>
+</section>
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose">Cerrar ✕</button>
+  <img id="lbImg" src="" alt="">
+</div>
+
+<!-- ============ CONFIRMAR ============ -->
+<section class="rsvp" id="rsvp">
+  <svg class="r-star" viewBox="0 0 40 40" style="color:var(--accent2)"><use href="#i-star"/></svg>
+  <h2 class="title reveal">¿Me acompañas?</h2>
+  <p class="lead reveal">Será un día mágico y no sería lo mismo sin ti.</p>
+  <div class="rsvp-btns reveal">
+    <button class="btn solid" id="rsvpYes">Confirmar asistencia</button>
+    <button class="btn ghost" id="rsvpNo">No podré asistir</button>
+  </div>
+  <p class="rsvp-msg" id="rsvpMsg"></p>
+</section>
+
+<footer>
+  <div class="f-name">Mariam</div>
+  <p id="footDate">Mis XV años</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

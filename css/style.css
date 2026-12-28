@@ -1,0 +1,206 @@
+/* =====================================================
+   PALETAS — cambia data-theme en <body> o abre la página con ?tema=rosa
+   Opciones: azul (predeterminada), rosa, lila, salvia
+   ===================================================== */
+:root, [data-theme="azul"]{
+  --bg:#fbf7ec; --paper:#fffdf7; --ink:#24242c;
+  --main:#a9cce6; --main-d:#4f8fb8; --soft:#e4f0f8;
+  --accent:#f3c4cb; --accent2:#f7e3a0; --roof:#a9cce6;
+}
+[data-theme="rosa"]{
+  --bg:#fcf5f1; --paper:#fffdfb; --main:#f2b8c6; --main-d:#c0627c; --soft:#fbe6ec;
+  --accent:#bfe0ee; --accent2:#f7e3a0; --roof:#f2b8c6;
+}
+[data-theme="lila"]{
+  --bg:#f9f6fb; --paper:#fffdff; --main:#cbbbe9; --main-d:#7f65b5; --soft:#eee8f8;
+  --accent:#f5cfd8; --accent2:#f7e3a0; --roof:#cbbbe9;
+}
+[data-theme="salvia"]{
+  --bg:#f8f7ee; --paper:#fffef8; --main:#b6d4b9; --main-d:#5b9667; --soft:#e8f2e9;
+  --accent:#f6d4c2; --accent2:#f7e3a0; --roof:#b6d4b9;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth; overflow-x:hidden;}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:'Nunito',sans-serif; font-weight:400; line-height:1.6;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  background-image:radial-gradient(circle at 20% 10%, var(--soft) 0, transparent 40%), radial-gradient(circle at 85% 70%, var(--soft) 0, transparent 38%);
+  background-attachment:fixed;
+}
+body.locked{overflow:hidden; height:100vh;}
+img{display:block; max-width:100%;}
+[hidden]{display:none !important;}
+section, header, footer{position:relative; z-index:2;}
+.h-roof{fill:var(--roof);} .h-wall{fill:var(--paper);} .h-door{fill:#2c2c35;}
+.door-glow{fill:#fff6cf; opacity:var(--glow,0); transition:opacity .5s ease;}
+
+/* ---------- elementos comunes ---------- */
+.eyebrow{font-family:'Gochi Hand',cursive; font-size:1.5rem; letter-spacing:.08em; color:var(--main-d);}
+.title{font-family:'Gochi Hand',cursive; font-weight:400; font-size:clamp(2.6rem,10vw,4rem); line-height:1.1; text-align:center; margin-bottom:2.2rem; color:var(--ink);}
+.panel{background:var(--paper); border:2.5px solid var(--ink); border-radius:18px; box-shadow:6px 7px 0 var(--main);}
+.btn{
+  display:inline-block; text-decoration:none; cursor:pointer; font-family:'Gochi Hand',cursive; font-size:1.35rem; letter-spacing:.04em;
+  padding:.65rem 1.7rem; border:2.5px solid var(--ink); border-radius:40px; background:var(--paper); color:var(--ink);
+  box-shadow:3px 4px 0 var(--ink); transition:transform .15s ease, box-shadow .15s ease, background .25s ease;
+}
+.btn:hover{transform:translate(1px,2px); box-shadow:2px 2px 0 var(--ink);}
+.btn:active{transform:translate(3px,4px); box-shadow:0 0 0 var(--ink);}
+.btn.solid{background:var(--main);} .btn.solid:hover{background:var(--accent2);}
+.btn.active{background:var(--accent2);}
+
+.reveal{opacity:0; transform:translateY(34px); transition:opacity .9s ease, transform .9s cubic-bezier(.2,.9,.3,1.2);}
+.reveal.in{opacity:1; transform:none;}
+.reveal.pop{transform:translateY(34px) scale(.9) rotate(-1.5deg);}
+.reveal.pop.in{transform:none;}
+
+/* ---------- decoración flotante ---------- */
+.floaties{position:fixed; inset:0; z-index:1; pointer-events:none; overflow:hidden;}
+.fl{position:absolute; bottom:-60px; opacity:0; animation:rise linear infinite;}
+@keyframes rise{
+  0%{transform:translate(0,0) rotate(0); opacity:0;}
+  10%{opacity:.75;} 90%{opacity:.75;}
+  50%{transform:translate(var(--sway),-55vh) rotate(var(--rot));}
+  100%{transform:translate(0,-115vh) rotate(calc(var(--rot) * -1)); opacity:0;}
+}
+
+/* ---------- pantalla de inicio ---------- */
+.splash{
+  position:fixed; inset:0; z-index:300; background:var(--soft);
+  background-image:radial-gradient(circle at 50% 80%, #fff 0, transparent 55%);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:4vh 8vw;
+  overflow:hidden; transition:opacity 1s ease .9s, visibility 1s ease .9s;
+}
+.splash.hide{opacity:0; visibility:hidden; pointer-events:none;}
+.sp-moon{position:absolute; top:7%; right:9%; width:min(20vw,90px); animation:bob 6s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg);} 50%{transform:translateY(-10px) rotate(4deg);}}
+.s-eyebrow{font-family:'Gochi Hand',cursive; font-size:clamp(1.5rem,6vw,2rem); color:var(--main-d); letter-spacing:.1em;}
+.s-name{font-family:'Gochi Hand',cursive; font-weight:400; font-size:clamp(5rem,22vw,9rem); line-height:1; margin:.2rem 0 1.4rem; text-shadow:4px 5px 0 var(--main);}
+.house{background:none; border:none; cursor:pointer; width:min(78vw,340px); position:relative; animation:wiggle 3.6s ease-in-out infinite;}
+.house svg{width:100%; height:auto; overflow:visible; transform-origin:50% 76%; transition:transform 1.5s cubic-bezier(.7,0,.25,1);}
+.house.open{animation:none;}
+.house.open svg{transform:scale(18);}
+.house.open{--glow:1;}
+@keyframes wiggle{0%,100%{transform:rotate(-1.5deg);} 50%{transform:rotate(1.5deg);}}
+.s-hint{margin-top:1.2rem; font-family:'Gochi Hand',cursive; font-size:1.5rem; color:var(--ink); animation:pulse 2.2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:.45;} 50%{opacity:1;}}
+.splash.opening .s-hint, .splash.opening .s-name, .splash.opening .s-eyebrow, .splash.opening .sp-moon{opacity:0; animation:none; transition:opacity .5s ease;}
+.burst{position:fixed; z-index:400; width:26px; pointer-events:none;}
+
+/* ---------- portada ---------- */
+.hero{min-height:100svh; display:flex; flex-direction:column; align-items:center; text-align:center; padding:4.5rem 6vw 5rem;}
+.hero-name{font-family:'Gochi Hand',cursive; font-weight:400; font-size:clamp(5.4rem,26vw,11rem); line-height:.95; margin:.2rem 0 .2rem; text-shadow:5px 6px 0 var(--main); display:flex; justify-content:center;}
+.hero-name span{display:inline-block; opacity:0; transform:translateY(40px) scale(.6) rotate(-8deg);}
+body.started .hero-name span{animation:letterIn .8s cubic-bezier(.2,1.4,.4,1) forwards; animation-delay:calc(var(--i) * .09s + .2s);}
+@keyframes letterIn{to{opacity:1; transform:none;}}
+.wave{width:min(60vw,260px); height:12px; margin:.4rem 0 2rem;}
+.scene{position:relative; width:min(86vw,400px); aspect-ratio:4/5; overflow:hidden; background:linear-gradient(180deg, var(--main) 0%, var(--soft) 75%);}
+.scene-photo{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:3;}
+.scene-art{position:absolute; inset:0;}
+.sc-moon{position:absolute; top:8%; right:10%; width:22%; animation:bob 6s ease-in-out infinite;}
+.sc-star{position:absolute; width:9%; animation:twinkle 3s ease-in-out infinite;}
+.sc-star.s1{top:14%; left:12%;} .sc-star.s2{top:32%; left:26%; width:6%; animation-delay:-1s;} .sc-star.s3{top:24%; right:34%; width:7%; animation-delay:-2s;}
+@keyframes twinkle{0%,100%{transform:scale(.8) rotate(-8deg); opacity:.7;} 50%{transform:scale(1.15) rotate(8deg); opacity:1;}}
+.sc-house{position:absolute; left:50%; bottom:16%; width:76%; transform:translateX(-50%);}
+.hill{position:absolute; left:-10%; right:-10%; bottom:-32%; height:56%; border-radius:50%; background:var(--paper); border-top:2.5px solid var(--ink);}
+.bubble{position:relative; background:#fff; border:2.5px solid var(--ink); border-radius:24px; padding:1rem 1.3rem; box-shadow:4px 5px 0 var(--accent);}
+.bubble::after{content:''; position:absolute; width:20px; height:20px; background:#fff; border-right:2.5px solid var(--ink); border-bottom:2.5px solid var(--ink); transform:rotate(45deg); bottom:-12px; left:34px;}
+.b-hero{position:absolute; z-index:4; top:6%; left:5%; font-family:'Gochi Hand',cursive; font-size:clamp(1.4rem,5.4vw,1.9rem); padding:.5rem 1.1rem; animation:wiggle 3.2s ease-in-out infinite;}
+.hero-date{margin-top:2.2rem; font-family:'Gochi Hand',cursive; font-size:clamp(1.8rem,7vw,2.4rem); color:var(--main-d);}
+.scroll-cue{margin-top:2rem;}
+.scroll-cue span{display:block; width:2px; height:44px; background:var(--ink); opacity:.5; margin:auto; animation:drop 1.8s ease-in-out infinite;}
+@keyframes drop{0%{transform:scaleY(0); transform-origin:top;} 50%{transform:scaleY(1); transform-origin:top;} 51%{transform-origin:bottom;} 100%{transform:scaleY(0); transform-origin:bottom;}}
+
+/* ---------- mensaje ---------- */
+.story{max-width:640px; margin:0 auto; padding:5rem 7vw; display:flex; flex-direction:column; gap:3rem;}
+.thought{position:relative; align-self:center; text-align:center; background:#fff; border:2.5px solid var(--ink); border-radius:60px; padding:2rem 1.8rem; box-shadow:5px 6px 0 var(--main);}
+.thought::before, .thought::after{content:''; position:absolute; background:#fff; border:2.5px solid var(--ink); border-radius:50%;}
+.thought::before{width:22px; height:22px; bottom:-30px; left:46%;}
+.thought::after{width:12px; height:12px; bottom:-48px; left:44%;}
+.thought .big{font-family:'Gochi Hand',cursive; font-size:clamp(2rem,7.6vw,2.8rem); line-height:1.25;}
+.speak{font-size:clamp(1.15rem,4.4vw,1.35rem); max-width:520px;}
+.speak.left{align-self:flex-start;} .speak.right{align-self:flex-end; box-shadow:-4px 5px 0 var(--main);}
+.speak.right::after{left:auto; right:34px;}
+.invite{position:relative; text-align:center; padding:2.2rem 1.4rem; border:2.5px dashed var(--main-d); border-radius:22px; background:rgba(255,253,247,.8);}
+.invite p{font-family:'Gochi Hand',cursive; font-size:clamp(1.9rem,7vw,2.5rem); line-height:1.3;}
+.inv-star{position:absolute; top:-22px; left:50%; width:44px; transform:translateX(-50%); animation:twinkle 3s ease-in-out infinite;}
+.sign{display:block; margin-top:.8rem; font-family:'Gochi Hand',cursive; font-size:3.4rem; color:var(--main-d);}
+
+/* ---------- fecha ---------- */
+.when{padding:4rem 6vw 5rem; text-align:center;}
+.date-panel{display:inline-flex; flex-direction:column; align-items:center; padding:1.6rem 3.2rem 1.8rem; margin-bottom:2.6rem; background:var(--paper);}
+.dow{font-family:'Gochi Hand',cursive; font-size:clamp(2rem,7vw,2.6rem); color:var(--main-d); text-transform:capitalize;}
+.day{font-family:'Gochi Hand',cursive; font-size:clamp(5.5rem,24vw,9rem); line-height:1; color:var(--ink); font-variant-numeric:lining-nums;}
+.day.tbd{font-size:clamp(2.4rem,9vw,3.2rem); line-height:1.15; padding:.4rem 0;}
+.mon{font-size:1.2rem; letter-spacing:.34em; text-transform:uppercase; font-weight:700;}
+.countdown{display:flex; justify-content:center; gap:.8rem; flex-wrap:wrap;}
+.cd{width:78px; padding:.8rem .2rem; text-align:center; box-shadow:4px 5px 0 var(--accent);}
+.cd b{display:block; font-family:'Gochi Hand',cursive; font-weight:400; font-size:2.6rem; line-height:1; font-variant-numeric:lining-nums;}
+.cd span{font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; font-weight:700; color:var(--main-d);}
+
+/* ---------- itinerario ---------- */
+.plan{padding:4rem 6vw 5rem;}
+.plan-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:2.2rem; max-width:760px; margin:0 auto;}
+.plan-card{text-align:center; padding:2.2rem 1.4rem 2rem;}
+.p-icon{width:72px; height:72px; color:var(--main-d); margin:0 auto .6rem; display:block;}
+.plan-card h3{font-family:'Gochi Hand',cursive; font-weight:400; font-size:2.4rem; line-height:1.1;}
+.p-time{font-family:'Gochi Hand',cursive; font-size:2.4rem; color:var(--main-d); font-variant-numeric:lining-nums;}
+.p-place{font-weight:700; font-size:1.45rem; line-height:1.25; margin-top:.4rem;}
+.p-sub{font-size:1.15rem; color:#55555f; margin-bottom:1.4rem;}
+
+/* ---------- familia ---------- */
+.family{padding:3rem 6vw 5rem;}
+.family-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:2.2rem; max-width:760px; margin:0 auto;}
+.fam{text-align:center; padding:2rem 1.4rem;}
+.f-ico{width:54px; height:auto; margin:0 auto .6rem; display:block;}
+.fam h3{font-family:'Gochi Hand',cursive; font-weight:400; font-size:2.2rem; color:var(--main-d);}
+.fam p{font-size:1.3rem; font-weight:600; line-height:1.5;}
+
+/* ---------- galería ---------- */
+.gallery{padding:3rem 5vw 5rem;}
+.g-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.4rem; max-width:900px; margin:0 auto;}
+.g-grid figure{margin:0; border:2.5px solid var(--ink); border-radius:14px; overflow:hidden; background:#fff; box-shadow:5px 6px 0 var(--main); cursor:pointer; transition:transform .3s ease;}
+.g-grid figure:hover{transform:rotate(-1.2deg) scale(1.02);}
+.g-grid img{width:100%; height:auto;}
+.lightbox{position:fixed; inset:0; z-index:500; background:rgba(20,20,26,.93); display:flex; align-items:center; justify-content:center; padding:5vh 4vw; opacity:0; pointer-events:none; transition:opacity .3s ease;}
+.lightbox.open{opacity:1; pointer-events:auto;}
+.lightbox img{max-height:88vh; max-width:100%; object-fit:contain;}
+.lb-close{position:absolute; top:20px; right:20px; background:var(--paper); border:2px solid var(--ink); border-radius:30px; padding:.45rem 1rem; font-family:'Gochi Hand',cursive; font-size:1.2rem; cursor:pointer;}
+
+/* ---------- confirmar ---------- */
+.rsvp{text-align:center; padding:5rem 6vw 6rem;}
+.r-star{position:absolute; top:1.2rem; left:50%; width:48px; transform:translateX(-50%); animation:twinkle 3s ease-in-out infinite;}
+.lead{font-family:'Gochi Hand',cursive; font-size:clamp(1.8rem,6.6vw,2.4rem); line-height:1.3; max-width:520px; margin:0 auto 2.4rem;}
+.rsvp-btns{display:flex; flex-direction:column; align-items:center; gap:1.1rem;}
+.rsvp-btns .btn{min-width:260px;}
+.rsvp-msg{margin-top:1.8rem; min-height:2.4rem; font-family:'Gochi Hand',cursive; font-size:1.9rem; color:var(--main-d); opacity:0; transition:opacity .5s ease;}
+.rsvp-msg.show{opacity:1;}
+
+footer{text-align:center; padding:3rem 6vw 3.4rem; border-top:2.5px dashed var(--main);}
+.f-name{font-family:'Gochi Hand',cursive; font-size:clamp(4rem,15vw,5.6rem); line-height:1; text-shadow:3px 4px 0 var(--main);}
+footer p{margin-top:.6rem; font-size:1.05rem; letter-spacing:.28em; text-transform:uppercase; font-weight:700; color:var(--main-d);}
+
+/* ---------- música ---------- */
+.music-fab{position:fixed; left:16px; bottom:16px; z-index:90; width:54px; height:54px; border-radius:50%; border:2.5px solid var(--ink); background:var(--accent2); box-shadow:3px 4px 0 var(--ink); display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0; pointer-events:none; transition:opacity .6s ease;}
+body.started .music-fab{opacity:1; pointer-events:auto;}
+.music-fab .bars{display:flex; align-items:flex-end; gap:3px; height:16px;}
+.music-fab .bars i{width:3px; background:var(--ink); border-radius:2px; animation:eq 1s ease-in-out infinite;}
+.music-fab.paused .bars i{animation-play-state:paused; height:5px !important;}
+.bars i:nth-child(1){animation-delay:-.9s;} .bars i:nth-child(2){animation-delay:-.6s;} .bars i:nth-child(3){animation-delay:-.3s;} .bars i:nth-child(4){animation-delay:-.15s;}
+@keyframes eq{0%,100%{height:5px;} 50%{height:16px;}}
+
+@media (min-width:700px){ .rsvp-btns{flex-direction:row; justify-content:center;} }
+@media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important;} .reveal{opacity:1; transform:none;} .hero-name span{opacity:1; transform:none;} }
+
+/* ---------- imágenes de Snoopy (opcionales) ---------- */
+.sn-hero{position:absolute; z-index:4; left:17%; bottom:6%; width:66%; height:auto; animation:bob 5s ease-in-out infinite;}
+.has-snoopy .sc-house{display:none;}
+.sn-splash{position:absolute; z-index:2; right:5%; bottom:5%; width:min(36vw,170px); height:auto; animation:bob 5s ease-in-out infinite; transition:opacity .4s ease;}
+.splash.opening .sn-splash{opacity:0;}
+.sn-deco{position:absolute; z-index:-1; height:clamp(120px,28vw,180px); width:auto; top:2.5rem; pointer-events:none; animation:bob 6s ease-in-out infinite;}
+.sn-low{top:auto; bottom:1.5rem;}
+.sn-left{left:1%;} .sn-right{right:1%;}
+.sn-foot{display:block; width:min(46vw,200px); height:auto; margin:0 auto 1rem;}
+.fl-sn{bottom:-120px;}
+.story, .when, .plan, .family, .rsvp{position:relative; overflow-x:clip;}
